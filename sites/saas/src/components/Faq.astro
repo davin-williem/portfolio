@@ -1,0 +1,29 @@
+---
+const faqs = [
+  { q: 'Is there a free plan?', a: 'Yes. Starter is free forever for teams of up to five people, with unlimited boards and basic reports.' },
+  { q: 'How does the free trial work?', a: 'Team and Business plans include a 14-day trial with every feature unlocked. No credit card is needed to start, and you can downgrade to Starter at any time.' },
+  { q: 'Can I import from my current tool?', a: 'Flowboard imports from CSV and from most popular task trackers, including comments, assignees and due dates.' },
+  { q: 'How is forecasting calculated?', a: 'We look at your team’s completed work over recent sprints and estimate the probability that the planned scope finishes on time. The more history you have, the sharper it gets.' },
+  { q: 'Is my data secure?', a: 'Data is encrypted in transit and at rest. Business plans add SSO, SCIM provisioning and audit logs.' },
+  { q: 'Can I switch between monthly and yearly billing?', a: 'Any time. Switching to yearly saves about 17%, and we prorate the difference automatically.' },
+];
+---
+<section id="faq" class="bg-white py-20 sm:py-28" aria-labelledby="faq-title">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6">
+    <div class="text-center">
+      <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">FAQ</p>
+      <h2 id="faq-title" class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Questions, answered</h2>
+    </div>
+    <div class="mt-12 divide-y divide-slate-200 rounded-2xl border border-slate-200">
+      {faqs.map((f) => (
+        <details class="group px-6">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 py-5 text-left font-semibold hover:text-indigo-700">
+            {f.q}
+            <svg class="faq-icon h-5 w-5 shrink-0 text-indigo-600 transition-transform" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+          </summary>
+          <p class="pb-5 text-slate-600">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,343 @@
+---
+import '../styles/global.css';
+
+const title = 'Harbor Family Clinic — Primary care for every age';
+const description =
+  'Family doctors, same-day appointments, vaccinations and telehealth in Bayside. Book online in under a minute.';
+// Set PUBLIC_DOCCHAT_URL in Vercel to the deployed rag-demo URL.
+const docchatUrl = import.meta.env.PUBLIC_DOCCHAT_URL || (import.meta.env.DEV ? 'http://localhost:4324' : '#patients');
+const handbook = '/harbor-patient-handbook.pdf';
+
+const services = [
+  ['Family medicine', 'Check-ups, chronic-condition care and everyday health concerns for all ages.', 'M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z'],
+  ['Same-day visits', 'Urgent but non-emergency problems — appointments released daily at 7:30 am.', 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z'],
+  ['Children & babies', 'Well-child checks at 6 weeks, 6 months, 12 months and 4 years.', 'M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z'],
+  ['Vaccinations', 'Routine, flu, COVID-19, shingles and travel vaccines. Walk-in flu clinics Oct–Dec.', 'M18 2l4 4M17 7l3-3M19 9l-9 9-4 1 1-4 9-9zM5 19l-3 3'],
+  ['Telehealth', 'Video or phone follow-ups, result discussions and prescription reviews.', 'M15 10l5-3v10l-5-3M3 6h12v12H3z'],
+  ['Tests on site', 'In-house blood collection, weekdays 7:30–11:00 am. No appointment needed.', 'M9 3h6M10 3v6L5 18a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3'],
+];
+
+const doctors = [
+  ['Dr. Amara Osei', 'Family physician', 'Women\'s health, prenatal care', 'AO', '#2a8a87'],
+  ['Dr. Lucas Brennan', 'Family physician', 'Diabetes & heart health', 'LB', '#e0785b'],
+  ['Dr. Mei Tanaka', 'Family physician', 'Pediatrics, adolescent health', 'MT', '#0f5257'],
+  ['Priya Raman, NP', 'Nurse practitioner', 'Same-day care, travel medicine', 'PR', '#7a8f4e'],
+];
+
+const insurers = ['Bayside Health Plan', 'Coastal Mutual', 'Evergreen Care', 'Unity Health Partners', 'State public health program'];
+
+const hours = [
+  ['Monday – Thursday', '7:30 am – 7:00 pm'],
+  ['Friday', '7:30 am – 5:00 pm'],
+  ['Saturday', '9:00 am – 1:00 pm (same-day only)'],
+  ['Sunday & holidays', 'Closed'],
+];
+
+const faqs = [
+  ['Are you taking new patients?', 'Yes. New patients should arrive 20 minutes early, or complete registration forms in advance through the patient portal.'],
+  ['What if I need to cancel?', 'Please cancel at least 24 hours ahead via the portal or by phone. Late cancellations may incur a fee, waived for emergencies and for your first missed visit in 12 months.'],
+  ['How do I get a repeat prescription?', 'Request it through the portal or prescription line. Please allow two business days; it is sent electronically to your nominated pharmacy.'],
+  ['I don\'t have insurance. Can I still be seen?', 'Absolutely. A standard visit is $85, and we offer interest-free payment plans and a sliding-scale discount for eligible patients.'],
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0f5257" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-sand font-sans text-slate-700 antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+
+    <div class="bg-tide-900 px-4 py-2 text-center text-xs text-tide-100">
+      In an emergency, call your local emergency number. Do not use online booking for emergencies.
+    </div>
+
+    <header class="sticky top-0 z-40 border-b border-tide-100 bg-sand/90 backdrop-blur">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6" aria-label="Main">
+        <a href="#" class="flex items-center gap-2.5 font-semibold text-tide-900">
+          <svg viewBox="0 0 32 32" class="size-9" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#0f5257" />
+            <path d="M6 20c3-2 5-2 8 0s5 2 8 0 4-1.5 4-1.5" stroke="#b6dcd9" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            <path d="M16 7v8M12 11h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" />
+          </svg>
+          <span class="leading-tight">Harbor Family<br class="sm:hidden" /> Clinic</span>
+        </a>
+        <ul class="hidden items-center gap-7 text-sm font-medium md:flex">
+          <li><a class="hover:text-tide-700" href="#services">Services</a></li>
+          <li><a class="hover:text-tide-700" href="#team">Our team</a></li>
+          <li><a class="hover:text-tide-700" href="#patients">Patient info</a></li>
+          <li><a class="hover:text-tide-700" href="#visit">Visit us</a></li>
+        </ul>
+        <a href="#book" class="rounded-full bg-tide-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-tide-900">Book a visit</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="relative overflow-hidden">
+        <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-24">
+          <div>
+            <p class="inline-flex items-center gap-2 rounded-full bg-tide-100 px-3 py-1 text-xs font-semibold text-tide-700">
+              <span class="size-2 rounded-full bg-tide-500" aria-hidden="true"></span> Accepting new patients
+            </p>
+            <h1 class="mt-5 font-display text-4xl leading-[1.1] text-tide-900 sm:text-5xl md:text-6xl">
+              Unhurried care for every stage of family life.
+            </h1>
+            <p class="mt-5 max-w-lg text-lg leading-relaxed text-slate-600">
+              Four family doctors and two nurse practitioners in the heart of Bayside — with same-day appointments, on-site tests and telehealth when you can't come in.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="#book" class="rounded-full bg-tide-700 px-6 py-3 font-semibold text-white shadow hover:bg-tide-900">Request an appointment</a>
+              <a href="tel:5550142290" class="rounded-full border border-tide-200 bg-white px-6 py-3 font-semibold text-tide-900 hover:border-tide-500">Call (555) 014-2290</a>
+            </div>
+            <dl class="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-tide-100 pt-6">
+              <div><dt class="text-xs text-slate-500">Open</dt><dd class="font-display text-2xl text-tide-900">6 days</dd></div>
+              <div><dt class="text-xs text-slate-500">Languages</dt><dd class="font-display text-2xl text-tide-900">30+</dd></div>
+              <div><dt class="text-xs text-slate-500">Same-day</dt><dd class="font-display text-2xl text-tide-900">Daily</dd></div>
+            </dl>
+          </div>
+
+          <div class="relative" aria-hidden="true">
+            <div class="absolute -right-24 -top-16 size-80 rounded-full bg-tide-100 blur-2xl"></div>
+            <div class="relative mx-auto aspect-[4/5] max-w-sm overflow-hidden rounded-[2.5rem] bg-gradient-to-b from-tide-200 to-tide-500 shadow-xl">
+              <svg viewBox="0 0 400 500" class="absolute inset-0 size-full">
+                <circle cx="300" cy="110" r="46" fill="#f8f5ef" opacity=".85" />
+                <path d="M0 330c60-30 120-30 180 0s120 30 220 0v170H0z" fill="#0f5257" opacity=".55" />
+                <path d="M0 370c70-25 140-25 210 0s130 25 190 0v130H0z" fill="#0a3437" opacity=".7" />
+                <g transform="translate(110 150)">
+                  <rect x="0" y="40" width="180" height="140" rx="16" fill="#fff" />
+                  <path d="M20 40 90 0l70 40" fill="#fff" />
+                  <rect x="70" y="110" width="40" height="70" rx="6" fill="#dceeed" />
+                  <path d="M90 62v32M74 78h32" stroke="#e0785b" stroke-width="10" stroke-linecap="round" />
+                  <rect x="20" y="110" width="32" height="28" rx="4" fill="#dceeed" />
+                  <rect x="128" y="110" width="32" height="28" rx="4" fill="#dceeed" />
+                </g>
+              </svg>
+            </div>
+            <div class="absolute -left-2 bottom-10 rounded-2xl bg-white p-4 shadow-lg sm:-left-6">
+              <p class="text-xs text-slate-500">Next same-day slot</p>
+              <p class="font-semibold text-tide-900">Today · 2:15 pm</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section id="services" class="bg-white py-20" aria-labelledby="services-title">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <p class="text-sm font-semibold uppercase tracking-widest text-tide-500">Services</p>
+          <h2 id="services-title" class="mt-2 max-w-xl font-display text-3xl text-tide-900 sm:text-4xl">Everything a family doctor should be — under one roof.</h2>
+          <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map(([name, text, icon]) => (
+              <li class="rounded-2xl border border-tide-100 bg-tide-50/60 p-6 transition hover:-translate-y-0.5 hover:shadow-md">
+                <span class="grid size-11 place-items-center rounded-xl bg-white text-tide-700 shadow-sm">
+                  <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon} /></svg>
+                </span>
+                <h3 class="mt-4 font-semibold text-tide-900">{name}</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Team -->
+      <section id="team" class="py-20" aria-labelledby="team-title">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="text-sm font-semibold uppercase tracking-widest text-tide-500">Our team</p>
+              <h2 id="team-title" class="mt-2 font-display text-3xl text-tide-900 sm:text-4xl">Clinicians who know your name.</h2>
+            </div>
+            <p class="max-w-sm text-sm text-slate-600">You can choose a regular clinician, so you're not retelling your story every visit.</p>
+          </div>
+          <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {doctors.map(([name, role, focus, initials, color]) => (
+              <li class="rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-tide-100">
+                <span class="mx-auto grid size-20 place-items-center rounded-full font-display text-2xl text-white" style={`background:${color}`} aria-hidden="true">{initials}</span>
+                <h3 class="mt-4 font-semibold text-tide-900">{name}</h3>
+                <p class="text-sm text-tide-500">{role}</p>
+                <p class="mt-2 text-xs text-slate-500">{focus}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Patient info + AI handbook -->
+      <section id="patients" class="bg-tide-900 py-20 text-tide-50" aria-labelledby="patients-title">
+        <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-widest text-tide-200">Patient information</p>
+            <h2 id="patients-title" class="mt-2 font-display text-3xl text-white sm:text-4xl">Insurance, fees & the patient handbook</h2>
+            <p class="mt-4 text-tide-100">We accept most major plans. Please confirm we're in your network before your first visit.</p>
+            <ul class="mt-6 flex flex-wrap gap-2">
+              {insurers.map((i) => <li class="rounded-full border border-tide-500/60 px-3 py-1 text-sm">{i}</li>)}
+            </ul>
+            <p class="mt-6 text-sm text-tide-200">Self-pay: standard visit $85 · long visit $150 · telehealth $65. Payment plans available.</p>
+          </div>
+
+          <div class="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10 sm:p-8">
+            <p class="inline-flex items-center gap-2 rounded-full bg-coral/20 px-3 py-1 text-xs font-semibold text-orange-200">New · AI assistant</p>
+            <h3 class="mt-4 font-display text-2xl text-white">Questions about how we work?</h3>
+            <p class="mt-2 text-tide-100">
+              Ask our handbook assistant about hours, booking, prescriptions or billing. Every answer links to the handbook page it came from.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href={docchatUrl} target="_blank" rel="noopener" class="rounded-full bg-coral px-5 py-2.5 font-semibold text-tide-900 hover:brightness-105">Ask the handbook ↗</a>
+              <a href={handbook} target="_blank" rel="noopener" class="rounded-full border border-white/30 px-5 py-2.5 font-semibold text-white hover:border-white">Download PDF (10 pages)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Booking -->
+      <section id="book" class="py-20" aria-labelledby="book-title">
+        <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-widest text-tide-500">Appointments</p>
+            <h2 id="book-title" class="mt-2 font-display text-3xl text-tide-900 sm:text-4xl">Request an appointment</h2>
+            <p class="mt-4 text-slate-600">Tell us when suits you and we'll confirm by text within one business hour. Need to be seen today? Call us from 7:30 am.</p>
+            <ul class="mt-6 space-y-3 text-sm">
+              <li class="flex gap-3"><span class="text-tide-500" aria-hidden="true">✓</span> Standard visits are 15 minutes for one concern</li>
+              <li class="flex gap-3"><span class="text-tide-500" aria-hidden="true">✓</span> Book a long visit for check-ups or several concerns</li>
+              <li class="flex gap-3"><span class="text-tide-500" aria-hidden="true">✓</span> Free interpreters in 30+ languages — just ask</li>
+            </ul>
+          </div>
+
+          <form id="booking" class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-tide-100 sm:p-8" novalidate>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="name" class="text-sm font-medium text-tide-900">Full name</label>
+                <input id="name" name="name" required autocomplete="name" class="mt-1.5 w-full rounded-xl border border-tide-200 px-4 py-2.5 focus:border-tide-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="phone" class="text-sm font-medium text-tide-900">Mobile number</label>
+                <input id="phone" name="phone" type="tel" required autocomplete="tel" class="mt-1.5 w-full rounded-xl border border-tide-200 px-4 py-2.5 focus:border-tide-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="type" class="text-sm font-medium text-tide-900">Visit type</label>
+                <select id="type" name="type" class="mt-1.5 w-full rounded-xl border border-tide-200 bg-white px-4 py-2.5 focus:border-tide-500 focus:outline-none">
+                  <option>Standard (15 min)</option>
+                  <option>Long (30 min)</option>
+                  <option>Telehealth — video</option>
+                  <option>Telehealth — phone</option>
+                </select>
+              </div>
+              <div>
+                <label for="date" class="text-sm font-medium text-tide-900">Preferred date</label>
+                <input id="date" name="date" type="date" required class="mt-1.5 w-full rounded-xl border border-tide-200 px-4 py-2.5 focus:border-tide-500 focus:outline-none" />
+              </div>
+              <fieldset class="sm:col-span-2">
+                <legend class="text-sm font-medium text-tide-900">Are you a new patient?</legend>
+                <div class="mt-2 flex gap-6 text-sm">
+                  <label class="flex items-center gap-2"><input type="radio" name="new" value="yes" class="accent-tide-700" /> Yes</label>
+                  <label class="flex items-center gap-2"><input type="radio" name="new" value="no" checked class="accent-tide-700" /> No</label>
+                </div>
+              </fieldset>
+              <div class="sm:col-span-2">
+                <label for="reason" class="text-sm font-medium text-tide-900">Reason for visit <span class="font-normal text-slate-500">(optional)</span></label>
+                <textarea id="reason" name="reason" rows="3" class="mt-1.5 w-full rounded-xl border border-tide-200 px-4 py-2.5 focus:border-tide-500 focus:outline-none"></textarea>
+              </div>
+            </div>
+            <p id="form-error" class="mt-4 hidden text-sm text-red-700" role="alert"></p>
+            <button class="mt-6 w-full rounded-full bg-tide-700 px-6 py-3 font-semibold text-white hover:bg-tide-900">Send request</button>
+            <p class="mt-3 text-center text-xs text-slate-500">Demo form — nothing is sent or stored.</p>
+            <div id="form-ok" class="mt-4 hidden rounded-xl bg-tide-50 p-4 text-sm text-tide-900" role="status"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="bg-white py-20" aria-labelledby="faq-title">
+        <div class="mx-auto max-w-3xl px-4 sm:px-6">
+          <h2 id="faq-title" class="text-center font-display text-3xl text-tide-900 sm:text-4xl">Common questions</h2>
+          <div class="mt-10 divide-y divide-tide-100 rounded-2xl border border-tide-100">
+            {faqs.map(([q, a]) => (
+              <details class="group p-5">
+                <summary class="flex items-center justify-between gap-4 font-semibold text-tide-900">
+                  {q}
+                  <span class="chev text-2xl leading-none text-tide-500 transition-transform" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600">{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Visit -->
+      <section id="visit" class="py-20" aria-labelledby="visit-title">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2">
+          <div>
+            <h2 id="visit-title" class="font-display text-3xl text-tide-900 sm:text-4xl">Visit us</h2>
+            <address class="mt-4 not-italic text-slate-600">
+              214 Harborview Road, Suite 3, Bayside<br />
+              Step-free access · free parking behind the building (2 hrs) · bus routes 12 & 40
+            </address>
+            <table class="mt-8 w-full text-sm">
+              <caption class="sr-only">Opening hours</caption>
+              <tbody class="divide-y divide-tide-100">
+                {hours.map(([d, h]) => (
+                  <tr><th scope="row" class="py-3 text-left font-medium text-tide-900">{d}</th><td class="py-3 text-right text-slate-600">{h}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div class="overflow-hidden rounded-3xl ring-1 ring-tide-100">
+            <iframe
+              title="Map showing the clinic's area"
+              class="h-80 w-full lg:h-full"
+              loading="lazy"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-122.4250%2C37.7950%2C-122.3950%2C37.8100&layer=mapnik"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-tide-100 bg-white py-10">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-sm text-slate-500 sm:flex-row sm:px-6">
+        <p>© 2026 Harbor Family Clinic</p>
+        <p>Fictional business — a portfolio demo landing page.</p>
+      </div>
+    </footer>
+
+    <script>
+      const form = document.getElementById('booking') as HTMLFormElement;
+      const err = document.getElementById('form-error')!;
+      const ok = document.getElementById('form-ok')!;
+      const date = form.elements.namedItem('date') as HTMLInputElement;
+      date.min = new Date().toISOString().slice(0, 10);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        ok.classList.add('hidden');
+        const invalid = [...form.querySelectorAll<HTMLInputElement>('[required]')].find((el) => !el.value.trim());
+        if (invalid) {
+          err.textContent = `Please fill in: ${form.querySelector(`label[for="${invalid.id}"]`)?.textContent?.trim()}.`;
+          err.classList.remove('hidden');
+          invalid.focus();
+          return;
+        }
+        err.classList.add('hidden');
+        const name = (form.elements.namedItem('name') as HTMLInputElement).value.trim().split(' ')[0];
+        const when = new Date(date.value + 'T00:00').toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+        ok.textContent = `Thanks, ${name}! Your request for ${when} is in. (Demo only — no request was actually sent.)`;
+        ok.classList.remove('hidden');
+        form.reset();
+      });
+    </script>
+  </body>
+</html>

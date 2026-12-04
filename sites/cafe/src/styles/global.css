@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f6efe4;
+  --color-cream-deep: #ede2d0;
+  --color-oat: #d9c7a8;
+  --color-espresso: #2b1d16;
+  --color-roast: #4a3226;
+  --color-ember: #a83e1c;
+  --color-ember-bright: #e0703f;
+  --color-sage: #5d6b4f;
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ember);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-ember-bright);
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-ember);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.8rem 1.6rem;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-ember { background: var(--color-ember); color: #fff; }
+  .btn-ember:hover { background: #8f3215; }
+  .btn-ghost { border: 1.5px solid currentColor; }
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
+  }
+  .field {
+    width: 100%;
+    border-radius: 0.6rem;
+    border: 1.5px solid #b9a688;
+    background: #fffaf2;
+    padding: 0.7rem 0.9rem;
+    color: var(--color-espresso);
+  }
+  .field:focus-visible { outline-offset: 1px; border-color: var(--color-ember); }
+  .field[aria-invalid="true"] { border-color: #b3261e; background: #fff4f2; }
+}

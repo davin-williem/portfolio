@@ -1,0 +1,4 @@
+fastembed>=0.7
+numpy>=2.0
+langchain-core>=0.3
+langchain-groq>=0.3

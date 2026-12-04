@@ -1,0 +1,57 @@
+---
+const hours = [
+  { days: 'Monday – Thursday', time: '7:00am – 4:00pm' },
+  { days: 'Friday', time: '7:00am – 6:00pm' },
+  { days: 'Saturday', time: '8:00am – 5:00pm' },
+  { days: 'Sunday', time: '8:00am – 3:00pm' },
+];
+const lat = 45.5231;
+const lon = -122.6765;
+const d = 0.008;
+const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${lon - d}%2C${lat - d / 2}%2C${lon + d}%2C${lat + d / 2}&layer=mapnik&marker=${lat}%2C${lon}`;
+const mapLink = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/${lat}/${lon}`;
+---
+
+<section id="visit" aria-labelledby="visit-title" class="bg-cream-deep py-20 md:py-28">
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[1fr_1.3fr]">
+    <div>
+      <p class="eyebrow">Visit us</p>
+      <h2 id="visit-title" class="mt-3 text-4xl font-semibold sm:text-5xl">Hours &amp; location</h2>
+
+      <h3 class="mt-8 text-xl font-semibold">Opening hours</h3>
+      <dl class="mt-3 divide-y divide-oat border-y border-oat">
+        {hours.map((h) => (
+          <div class="flex justify-between gap-4 py-3">
+            <dt class="text-roast">{h.days}</dt>
+            <dd class="font-medium">{h.time}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-3 text-sm text-roast">Kitchen closes 45 minutes before we do.</p>
+
+      <h3 class="mt-8 text-xl font-semibold">Find us</h3>
+      <address class="mt-3 not-italic leading-relaxed">
+        214 Larch Street (fictional)<br />
+        Old Mill District, Portland, OR<br />
+        <a href="tel:+15555550142" class="underline decoration-ember decoration-2 underline-offset-4 hover:text-ember">(555) 555-0142</a><br />
+        <a href="mailto:hello@example.com" class="underline decoration-ember decoration-2 underline-offset-4 hover:text-ember">hello@example.com</a>
+      </address>
+      <p class="mt-4 text-sm text-roast">Bike racks out front · step-free entrance · dogs welcome on the patio.</p>
+    </div>
+
+    <div class="flex flex-col">
+      <div class="min-h-[320px] flex-1 overflow-hidden rounded-3xl border-4 border-espresso bg-oat shadow-lg">
+        <iframe
+          title="Map showing the cafe's (illustrative) location in Portland, Oregon"
+          src={mapSrc}
+          loading="lazy"
+          referrerpolicy="no-referrer"
+          class="h-full min-h-[320px] w-full"
+        ></iframe>
+      </div>
+      <a href={mapLink} target="_blank" rel="noopener noreferrer" class="mt-3 self-start text-sm font-medium underline decoration-ember decoration-2 underline-offset-4 hover:text-ember">
+        Open larger map<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+</section>

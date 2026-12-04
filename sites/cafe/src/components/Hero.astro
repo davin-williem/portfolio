@@ -1,0 +1,64 @@
+<section id="top" aria-labelledby="hero-title" class="grain relative overflow-hidden">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.15fr_1fr] md:py-24">
+    <div>
+      <p class="eyebrow">Neighbourhood coffee house · Est. 2019</p>
+      <h1 id="hero-title" class="mt-4 text-5xl font-semibold leading-[1.02] sm:text-6xl lg:text-7xl">
+        Slow coffee,<br />
+        <span class="italic font-normal text-ember">warm</span> mornings.
+      </h1>
+      <p class="mt-6 max-w-md text-lg leading-relaxed text-roast">
+        Single-origin espresso, wood-fired pastries and an all-day brunch worth lingering over.
+        Pull up a chair — the kettle's always on.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#reserve" class="btn btn-ember">Reserve a table</a>
+        <a href="#menu" class="btn btn-ghost text-espresso hover:bg-espresso hover:text-cream">See the menu</a>
+      </div>
+      <dl class="mt-12 grid max-w-md grid-cols-3 gap-4 border-t border-oat pt-6 text-sm">
+        <div><dt class="text-roast">Roasted</dt><dd class="font-display text-xl font-semibold sm:text-2xl">In-house</dd></div>
+        <div><dt class="text-roast">Ovens fired</dt><dd class="font-display text-xl font-semibold sm:text-2xl">5:30am</dd></div>
+        <div><dt class="text-roast">Oat milk</dt><dd class="font-display text-xl font-semibold sm:text-2xl">Fresh daily</dd></div>
+      </dl>
+    </div>
+
+    <!-- Decorative illustration: steaming cup on an ember sun -->
+    <div class="relative mx-auto w-full max-w-md" aria-hidden="true">
+      <svg viewBox="0 0 400 440" class="w-full drop-shadow-xl">
+        <defs>
+          <radialGradient id="sun" cx="50%" cy="45%" r="60%">
+            <stop offset="0" stop-color="#f29a63" />
+            <stop offset=".55" stop-color="#d4592a" />
+            <stop offset="1" stop-color="#8f3215" />
+          </radialGradient>
+          <linearGradient id="cup" x1="0" x2="1">
+            <stop offset="0" stop-color="#fffaf2" />
+            <stop offset="1" stop-color="#e5d6bd" />
+          </linearGradient>
+        </defs>
+        <rect x="20" y="10" width="360" height="420" rx="180" fill="url(#sun)" />
+        <g fill="none" stroke="#f6efe4" stroke-width="7" stroke-linecap="round" opacity=".85" class="steam">
+          <path d="M170 90c-22 24 22 38 0 70" />
+          <path d="M205 70c-26 28 26 44 0 82" />
+          <path d="M240 90c-22 24 22 38 0 70" />
+        </g>
+        <ellipse cx="200" cy="372" rx="150" ry="22" fill="#2b1d16" opacity=".35" />
+        <ellipse cx="200" cy="350" rx="140" ry="26" fill="#f6efe4" />
+        <path d="M95 200h210v70a105 85 0 0 1-210 0z" fill="url(#cup)" />
+        <path d="M305 220h18a36 36 0 0 1 0 72h-30" fill="none" stroke="#e5d6bd" stroke-width="16" />
+        <ellipse cx="200" cy="200" rx="105" ry="18" fill="#4a3226" />
+        <path d="M168 198c14-10 50-10 64 0-14 8-50 8-64 0z" fill="#c9a77c" />
+        <path d="M130 300c40 18 100 18 140 0" stroke="#a83e1c" stroke-width="4" fill="none" opacity=".5" />
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+  .steam path { animation: rise 4s ease-in-out infinite; transform-origin: center bottom; }
+  .steam path:nth-child(2) { animation-delay: .6s; }
+  .steam path:nth-child(3) { animation-delay: 1.2s; }
+  @keyframes rise {
+    0%, 100% { opacity: .35; transform: translateY(6px); }
+    50% { opacity: .95; transform: translateY(-6px); }
+  }
+</style>

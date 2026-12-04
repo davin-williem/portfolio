@@ -1,0 +1,127 @@
+---
+// All gallery art is hand-drawn SVG — no photography, no licensed images.
+---
+
+<section id="gallery" aria-labelledby="gallery-title" class="py-20 md:py-28">
+  <div class="mx-auto max-w-6xl px-5">
+    <p class="eyebrow">Gallery</p>
+    <h2 id="gallery-title" class="mt-3 text-4xl font-semibold sm:text-5xl">A morning at Ember &amp; Oat</h2>
+
+    <ul class="mt-10 grid auto-rows-[220px] grid-cols-2 gap-4 md:grid-cols-4 md:auto-rows-[240px]">
+      <li class="col-span-2 row-span-2">
+        <figure class="tile h-full">
+          <svg role="img" aria-labelledby="g1" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" class="h-full w-full">
+            <title id="g1">Latte art rosetta in a cream cup, viewed from above</title>
+            <rect width="400" height="400" fill="#c9a77c" />
+            <circle cx="200" cy="200" r="150" fill="#f6efe4" />
+            <circle cx="200" cy="200" r="122" fill="#7a4a2e" />
+            <circle cx="200" cy="200" r="122" fill="none" stroke="#5a3420" stroke-width="10" opacity=".4" />
+            <g fill="#f6efe4">
+              <path d="M200 175c-22-26-58-14-52 14 4 20 30 26 52 42 22-16 48-22 52-42 6-28-30-40-52-14z" />
+              {[0, 1, 2].map((i) => {
+                const w = 58 + i * 16;
+                const y = 238 + i * 26;
+                return <path d={`M${200 - w} ${y - 20}Q200 ${y + 40} ${200 + w} ${y - 20}Q200 ${y + 8} ${200 - w} ${y - 20}z`} />;
+              })}
+              <path d="M197 150h6l-1 166h-4z" />
+            </g>
+            <path d="M350 200h22a16 16 0 0 1 0 32h-24" fill="none" stroke="#f6efe4" stroke-width="12" />
+          </svg>
+          <figcaption>The morning’s first rosetta</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="tile h-full">
+          <svg role="img" aria-labelledby="g2" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" class="h-full w-full">
+            <title id="g2">Golden croissant on a warm orange background</title>
+            <rect width="200" height="200" fill="#e0703f" />
+            <g transform="translate(100 110)">
+              <path d="M-70 10c10-40 40-55 70-55s60 15 70 55c-20-8-30-4-40 4-10-12-20-14-30-14s-20 2-30 14c-10-8-20-12-40-4z" fill="#f2b366" />
+              <path d="M-30 -30c10 20 10 40 0 46M0 -44v58M30 -30c-10 20-10 40 0 46" stroke="#b8702c" stroke-width="5" fill="none" stroke-linecap="round" />
+            </g>
+          </svg>
+          <figcaption>Brown butter croissants</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="tile h-full">
+          <svg role="img" aria-labelledby="g3" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" class="h-full w-full">
+            <title id="g3">Scattered roasted coffee beans on a dark surface</title>
+            <rect width="200" height="200" fill="#2b1d16" />
+            {[[40,40,20],[110,30,-30],[160,70,40],[60,110,-10],[130,120,60],[30,170,30],[100,175,-50],[170,160,10],[80,60,80]].map(([x,y,r]) => (
+              <g transform={`translate(${x} ${y}) rotate(${r})`}>
+                <ellipse rx="16" ry="11" fill="#6b3f26" />
+                <path d="M-14 0c6-4 22 4 28 0" stroke="#2b1d16" stroke-width="2.5" fill="none" />
+              </g>
+            ))}
+          </svg>
+          <figcaption>Tuesday roast day</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="tile h-full">
+          <svg role="img" aria-labelledby="g4" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" class="h-full w-full">
+            <title id="g4">Bowl of oat porridge topped with banana and pecans</title>
+            <rect width="200" height="200" fill="#5d6b4f" />
+            <ellipse cx="100" cy="112" rx="72" ry="58" fill="#f6efe4" />
+            <ellipse cx="100" cy="104" rx="58" ry="40" fill="#e9d9b8" />
+            <g fill="#f2c94c" stroke="#c9a03a" stroke-width="2"><circle cx="80" cy="96" r="10"/><circle cx="102" cy="90" r="10"/><circle cx="122" cy="100" r="10"/></g>
+            <g fill="#8a5232"><ellipse cx="90" cy="116" rx="7" ry="4" transform="rotate(20 90 116)"/><ellipse cx="114" cy="118" rx="7" ry="4" transform="rotate(-25 114 118)"/></g>
+          </svg>
+          <figcaption>Oat porridge, brûléed banana</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="tile h-full">
+          <svg role="img" aria-labelledby="g5" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" class="h-full w-full">
+            <title id="g5">Warm cafe window at dusk with hanging lamps</title>
+            <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3226"/><stop offset="1" stop-color="#a83e1c"/></linearGradient></defs>
+            <rect width="200" height="200" fill="url(#dusk)" />
+            <rect x="30" y="40" width="140" height="130" rx="6" fill="#f6c27a" opacity=".85" />
+            <path d="M100 40v130M30 105h140" stroke="#4a3226" stroke-width="6" />
+            <path d="M65 40v18M135 40v18" stroke="#2b1d16" stroke-width="2"/>
+            <g fill="#2b1d16"><path d="M51 70a14 14 0 0 1 28 0z"/><path d="M121 70a14 14 0 0 1 28 0z"/></g>
+            <g fill="#fff4d6"><circle cx="65" cy="73" r="4"/><circle cx="135" cy="73" r="4"/></g>
+            <rect x="20" y="166" width="160" height="10" rx="3" fill="#2b1d16"/>
+          </svg>
+          <figcaption>Open until 6 on Fridays</figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="tile h-full">
+          <svg role="img" aria-labelledby="g6" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" class="h-full w-full">
+            <title id="g6">Pour-over coffee dripper above a glass carafe</title>
+            <rect width="200" height="200" fill="#d9c7a8" />
+            <path d="M65 40h70l-22 50H87z" fill="#f6efe4" stroke="#4a3226" stroke-width="4" stroke-linejoin="round" />
+            <path d="M100 92v20" stroke="#7a4a2e" stroke-width="4" stroke-dasharray="4 5" />
+            <path d="M70 110h60l8 60a10 10 0 0 1-10 10H72a10 10 0 0 1-10-10z" fill="#fffaf2" opacity=".7" stroke="#4a3226" stroke-width="4" />
+            <path d="M66 145h68l4 25a10 10 0 0 1-10 10H72a10 10 0 0 1-10-10z" fill="#7a4a2e" />
+          </svg>
+          <figcaption>Pour-over, slowly</figcaption>
+        </figure>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    margin: 0;
+  }
+  .tile svg { transition: transform .5s ease; }
+  .tile:hover svg { transform: scale(1.04); }
+  figcaption {
+    position: absolute;
+    left: .75rem;
+    bottom: .75rem;
+    background: rgba(43, 29, 22, .85);
+    color: var(--color-cream);
+    font-size: .8rem;
+    font-weight: 500;
+    padding: .3rem .75rem;
+    border-radius: 999px;
+  }
+</style>

@@ -1,0 +1,164 @@
+---
+const times: string[] = [];
+for (let h = 8; h <= 14; h++) {
+  for (const m of ['00', '30']) {
+    const hr = h > 12 ? h - 12 : h;
+    times.push(`${hr}:${m} ${h >= 12 ? 'pm' : 'am'}`);
+  }
+}
+---
+
+<section id="reserve" aria-labelledby="reserve-title" class="on-dark relative overflow-hidden bg-ember py-20 text-cream md:py-28">
+  <div aria-hidden="true" class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-ember-bright/30 blur-3xl"></div>
+  <div class="relative mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[1fr_1.4fr]">
+    <div>
+      <p class="eyebrow !text-cream">Reservations</p>
+      <h2 id="reserve-title" class="mt-3 text-4xl font-semibold leading-tight sm:text-5xl">Save a seat by the oven.</h2>
+      <p class="mt-5 text-lg leading-relaxed text-cream/90">
+        We hold a handful of tables for brunch every day; the rest are walk-in. Groups of 7 or more,
+        give us a call.
+      </p>
+      <p class="mt-6 rounded-2xl border border-cream/30 bg-espresso/25 p-4 text-sm text-cream">
+        <strong>Demo notice:</strong> this form is front-end only. It validates your input and shows a
+        confirmation, but nothing is sent or stored.
+      </p>
+    </div>
+
+    <div class="rounded-3xl bg-cream p-6 text-espresso shadow-2xl sm:p-8">
+      <form id="reserve-form" novalidate class="grid gap-5 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <label for="r-name" class="mb-1.5 block font-medium">Full name</label>
+          <input id="r-name" name="name" type="text" autocomplete="name" required minlength="2" class="field" aria-describedby="r-name-err" />
+          <p id="r-name-err" class="err" hidden></p>
+        </div>
+        <div>
+          <label for="r-email" class="mb-1.5 block font-medium">Email</label>
+          <input id="r-email" name="email" type="email" autocomplete="email" required class="field" aria-describedby="r-email-err" />
+          <p id="r-email-err" class="err" hidden></p>
+        </div>
+        <div>
+          <label for="r-phone" class="mb-1.5 block font-medium">Phone <span class="font-normal text-roast">(optional)</span></label>
+          <input id="r-phone" name="phone" type="tel" autocomplete="tel" class="field" aria-describedby="r-phone-err" />
+          <p id="r-phone-err" class="err" hidden></p>
+        </div>
+        <div>
+          <label for="r-date" class="mb-1.5 block font-medium">Date</label>
+          <input id="r-date" name="date" type="date" required class="field" aria-describedby="r-date-err" />
+          <p id="r-date-err" class="err" hidden></p>
+        </div>
+        <div>
+          <label for="r-time" class="mb-1.5 block font-medium">Time</label>
+          <select id="r-time" name="time" required class="field" aria-describedby="r-time-err">
+            <option value="">Choose a time</option>
+            {times.map((t) => <option value={t}>{t}</option>)}
+          </select>
+          <p id="r-time-err" class="err" hidden></p>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="r-party" class="mb-1.5 block font-medium">Party size</label>
+          <select id="r-party" name="party" required class="field" aria-describedby="r-party-err">
+            <option value="">How many guests?</option>
+            {[1, 2, 3, 4, 5, 6].map((n) => <option value={n}>{n} {n === 1 ? 'guest' : 'guests'}</option>)}
+          </select>
+          <p id="r-party-err" class="err" hidden></p>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="r-notes" class="mb-1.5 block font-medium">Notes <span class="font-normal text-roast">(optional)</span></label>
+          <textarea id="r-notes" name="notes" rows="3" maxlength="300" class="field" placeholder="Allergies, high chair, a birthday…"></textarea>
+        </div>
+        <div class="sm:col-span-2">
+          <button type="submit" class="btn btn-ember w-full sm:w-auto">Request reservation</button>
+        </div>
+      </form>
+
+      <div id="reserve-success" role="status" aria-live="polite" tabindex="-1" class="hidden text-center focus:outline-none">
+        <svg aria-hidden="true" viewBox="0 0 48 48" class="mx-auto h-14 w-14 text-sage"><circle cx="24" cy="24" r="22" fill="currentColor" /><path d="M14 25l7 7 13-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <h3 class="mt-4 text-3xl font-semibold">See you soon!</h3>
+        <p id="reserve-summary" class="mt-3 text-roast"></p>
+        <p class="mt-2 text-sm text-roast">(Demo only — no reservation was actually made.)</p>
+        <button id="reserve-again" type="button" class="btn btn-ghost mt-6 text-espresso hover:bg-espresso hover:text-cream">Make another booking</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .err {
+    margin-top: .35rem;
+    font-size: .875rem;
+    font-weight: 500;
+    color: #b3261e;
+  }
+</style>
+
+<script>
+  const form = document.getElementById('reserve-form') as HTMLFormElement;
+  const success = document.getElementById('reserve-success')!;
+  const summary = document.getElementById('reserve-summary')!;
+  const again = document.getElementById('reserve-again')!;
+  const date = form.elements.namedItem('date') as HTMLInputElement;
+
+  const toISO = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const today = new Date();
+  const max = new Date();
+  max.setDate(today.getDate() + 60);
+  date.min = toISO(today);
+  date.max = toISO(max);
+
+  type Field = HTMLInputElement | HTMLSelectElement;
+  const rules: Record<string, (el: Field) => string> = {
+    name: (el) => (el.value.trim().length < 2 ? 'Please enter your name.' : ''),
+    email: (el) =>
+      !el.value.trim() ? 'Please enter your email.' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()) ? 'That email doesn’t look quite right — e.g. name@example.com.' : '',
+    phone: (el) => (el.value.trim() && !/^[+()\d\s.-]{7,20}$/.test(el.value.trim()) ? 'Use digits, spaces, dashes or + only.' : ''),
+    date: (el) => {
+      if (!el.value) return 'Please pick a date.';
+      if (el.value < date.min) return 'Please choose today or a later date.';
+      if (el.value > date.max) return 'We take bookings up to 60 days ahead.';
+      return '';
+    },
+    time: (el) => (!el.value ? 'Please choose a time.' : ''),
+    party: (el) => (!el.value ? 'Please choose a party size.' : ''),
+  };
+
+  const validate = (el: Field) => {
+    const msg = rules[el.name]?.(el) ?? '';
+    const err = document.getElementById(`${el.id}-err`)!;
+    err.textContent = msg;
+    err.hidden = !msg;
+    if (msg) el.setAttribute('aria-invalid', 'true');
+    else el.removeAttribute('aria-invalid');
+    return !msg;
+  };
+
+  const fields = Object.keys(rules).map((n) => form.elements.namedItem(n) as Field);
+  fields.forEach((el) => {
+    el.addEventListener('blur', () => { if (el.value || el.hasAttribute('aria-invalid')) validate(el); });
+    el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid')) validate(el); });
+    el.addEventListener('change', () => { if (el.hasAttribute('aria-invalid')) validate(el); });
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const results = fields.map(validate);
+    const firstBad = fields[results.indexOf(false)];
+    if (firstBad) {
+      firstBad.focus();
+      return;
+    }
+    const data = new FormData(form);
+    const when = new Date(`${data.get('date')}T12:00:00`).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    const n = Number(data.get('party'));
+    summary.textContent = `Thanks, ${String(data.get('name')).trim().split(' ')[0]} — a table for ${n} on ${when} at ${data.get('time')} is pencilled in. We’d email a confirmation to ${data.get('email')}.`;
+    form.classList.add('hidden');
+    success.classList.remove('hidden');
+    success.focus();
+  });
+
+  again.addEventListener('click', () => {
+    form.reset();
+    success.classList.add('hidden');
+    form.classList.remove('hidden');
+    (form.elements.namedItem('name') as HTMLInputElement).focus();
+  });
+</script>

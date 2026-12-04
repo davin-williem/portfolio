@@ -1,0 +1,32 @@
+---
+import DashboardMock from './DashboardMock.astro';
+---
+<section id="top" class="on-dark relative isolate overflow-hidden bg-ink pb-20 pt-16 text-white sm:pb-28 sm:pt-24" aria-labelledby="hero-title">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute -left-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-indigo-600/30 blur-3xl"></div>
+    <div class="absolute -right-32 top-24 h-[28rem] w-[28rem] rounded-full bg-cyan-500/20 blur-3xl"></div>
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"></div>
+  </div>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-slate-300 sm:text-sm">
+        <span class="rounded-full bg-gradient-to-r from-indigo-400 to-cyan-300 px-2 py-0.5 text-[11px] font-semibold text-slate-900">New</span>
+        Sprint forecasting is here
+      </p>
+      <h1 id="hero-title" class="mt-6 text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">
+        Plan the work. <span class="text-gradient">See what ships.</span>
+      </h1>
+      <p class="mx-auto mt-6 max-w-2xl text-lg text-pretty text-slate-300">
+        Flowboard brings your team's tasks and delivery analytics into one fast board, so you spend less time chasing status and more time shipping.
+      </p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="#cta" class="w-full rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 px-6 py-3 font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:brightness-110 sm:w-auto">Start free for 14 days</a>
+        <a href="#how" class="w-full rounded-xl border border-white/20 px-6 py-3 font-semibold text-white transition hover:bg-white/10 sm:w-auto">See how it works</a>
+      </div>
+      <p class="mt-4 text-sm text-slate-400">No credit card required · Free for teams up to 5</p>
+    </div>
+    <div class="mt-14 sm:mt-20">
+      <DashboardMock />
+    </div>
+  </div>
+</section>

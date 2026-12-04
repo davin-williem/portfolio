@@ -1,0 +1,34 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="on-dark bg-espresso text-cream">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3">
+    <div>
+      <p class="font-display text-2xl font-semibold">Ember <span class="italic text-ember-bright">&amp;</span> Oat</p>
+      <p class="mt-3 max-w-xs text-sm leading-relaxed text-cream/75">Slow coffee, wood-fired pastries and all-day brunch.</p>
+    </div>
+    <nav aria-label="Footer">
+      <h2 class="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-cream/70">Explore</h2>
+      <ul class="mt-3 grid grid-cols-2 gap-2 text-sm">
+        <li><a href="#menu" class="hover:text-ember-bright">Menu</a></li>
+        <li><a href="#story" class="hover:text-ember-bright">Our story</a></li>
+        <li><a href="#gallery" class="hover:text-ember-bright">Gallery</a></li>
+        <li><a href="#visit" class="hover:text-ember-bright">Hours &amp; location</a></li>
+        <li><a href="#reserve" class="hover:text-ember-bright">Reservations</a></li>
+      </ul>
+    </nav>
+    <div class="rounded-2xl border border-cream/20 p-5 text-sm leading-relaxed text-cream/85">
+      <h2 class="font-sans text-sm font-semibold uppercase tracking-[0.2em] text-ember-bright">Demo site</h2>
+      <p class="mt-2">
+        Ember &amp; Oat is a <strong>fictional business</strong> created as a portfolio demo. The menu, people,
+        address, phone number and reservations are not real, and the form sends no data.
+      </p>
+    </div>
+  </div>
+  <div class="border-t border-cream/15">
+    <p class="mx-auto max-w-6xl px-5 py-5 text-xs text-cream/70">
+      © {year} Ember &amp; Oat (fictional) · All illustrations are original SVG artwork · Map data © <a href="https://www.openstreetmap.org/copyright" class="underline underline-offset-2 hover:text-ember-bright">OpenStreetMap contributors</a>
+    </p>
+  </div>
+</footer>

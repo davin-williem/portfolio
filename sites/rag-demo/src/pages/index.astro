@@ -1,0 +1,203 @@
+---
+import '../styles/global.css';
+
+const title = 'DocChat — Ask a PDF, get cited answers';
+const description =
+  'A retrieval-augmented chatbot that answers questions about a clinic patient handbook, citing the exact page for every claim.';
+const pdf = '/harbor-patient-handbook.pdf';
+const suggestions = [
+  'What are the opening hours on Saturday?',
+  'How much is the missed appointment fee?',
+  'How long does a repeat prescription take?',
+  'Which insurance plans do you accept?',
+  'Can I get a flu shot without an appointment?',
+];
+const steps = [
+  ['PDF → pages', 'PyMuPDF extracts text, keeping the page number on every chunk.'],
+  ['Chunk + embed', 'Overlapping word windows embedded with bge-small (fastembed / ONNX), built offline.'],
+  ['Retrieve', 'Your question is embedded and matched by cosine similarity — top 4 chunks.'],
+  ['Generate', 'Llama 3.3 70B on Groq (via LangChain) answers only from the numbered snippets.'],
+  ['Cite in code', 'The model cites [N]; code maps N → page, so page numbers can\'t be hallucinated.'],
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  </head>
+  <body class="min-h-screen bg-ink font-sans text-slate-200 antialiased">
+    <header class="border-b border-line">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <a href="/" class="flex items-center gap-2 font-semibold text-white">
+          <span class="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-accent to-accent-2 text-ink" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg>
+          </span>
+          DocChat
+        </a>
+        <a href={pdf} target="_blank" rel="noopener" class="rounded-lg border border-line px-3 py-1.5 text-sm text-slate-300 hover:border-accent hover:text-white">
+          Open the PDF ↗
+        </a>
+      </div>
+    </header>
+
+    <main class="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_340px]">
+      <section aria-labelledby="chat-title" class="flex min-h-[70vh] flex-col overflow-hidden rounded-2xl border border-line bg-panel">
+        <div class="border-b border-line px-5 py-4">
+          <h1 id="chat-title" class="text-lg font-semibold text-white">Ask the Harbor Family Clinic handbook</h1>
+          <p class="mt-1 text-sm text-slate-400">
+            A 10-page patient handbook (fictional clinic). Every answer cites the page it came from — click a
+            <span class="cite" aria-hidden="true">1</span> marker to see the source.
+          </p>
+        </div>
+
+        <div id="log" class="flex-1 space-y-5 overflow-y-auto px-5 py-6" aria-live="polite">
+          <div id="empty" class="space-y-3">
+            <p class="text-sm text-slate-400">Try one of these:</p>
+            <div class="flex flex-wrap gap-2">
+              {suggestions.map((s) => (
+                <button type="button" data-suggest={s} class="rounded-full border border-line px-3 py-1.5 text-left text-sm text-slate-300 hover:border-accent hover:text-white">
+                  {s}
+                </button>
+              ))}
+            </div>
+            <p class="pt-2 text-xs text-slate-500">Or ask something off-topic — it should tell you the handbook doesn't say.</p>
+          </div>
+        </div>
+
+        <form id="ask" class="flex gap-2 border-t border-line p-3">
+          <label for="q" class="sr-only">Your question</label>
+          <input id="q" name="q" maxlength="500" autocomplete="off" required placeholder="Ask about hours, fees, prescriptions…"
+            class="min-w-0 flex-1 rounded-xl border border-line bg-ink px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-accent focus:outline-none" />
+          <button id="send" class="rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-ink hover:brightness-110 disabled:opacity-50">Ask</button>
+        </form>
+      </section>
+
+      <aside class="space-y-6">
+        <section aria-labelledby="src-title" class="rounded-2xl border border-line bg-panel p-5">
+          <h2 id="src-title" class="text-sm font-semibold uppercase tracking-wider text-slate-400">Sources</h2>
+          <ol id="sources" class="mt-3 space-y-3 text-sm">
+            <li class="text-slate-500">Retrieved chunks for the latest answer appear here.</li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="how-title" class="rounded-2xl border border-line bg-panel p-5">
+          <h2 id="how-title" class="text-sm font-semibold uppercase tracking-wider text-slate-400">How it works</h2>
+          <ol class="mt-3 space-y-3">
+            {steps.map(([t, d], i) => (
+              <li class="flex gap-3">
+                <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-md bg-line font-mono text-xs text-accent">{i + 1}</span>
+                <div><p class="text-sm font-medium text-white">{t}</p><p class="text-xs leading-relaxed text-slate-400">{d}</p></div>
+              </li>
+            ))}
+          </ol>
+          <p class="mt-4 border-t border-line pt-3 text-xs text-slate-500">
+            Python · LangChain · Groq · fastembed · NumPy · Astro · Vercel Functions
+          </p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="pb-8 text-center text-xs text-slate-500">
+      Portfolio demo. Harbor Family Clinic is fictional; answers are not medical advice.
+    </footer>
+
+    <script>
+      type Source = { label: number; page: number; relevance: number; excerpt: string; cited: boolean };
+
+      const form = document.getElementById('ask') as HTMLFormElement;
+      const input = document.getElementById('q') as HTMLInputElement;
+      const send = document.getElementById('send') as HTMLButtonElement;
+      const log = document.getElementById('log')!;
+      const sourcesEl = document.getElementById('sources')!;
+      const PDF = '/harbor-patient-handbook.pdf';
+
+      const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+      function bubble(html: string, who: 'user' | 'bot') {
+        document.getElementById('empty')?.remove();
+        const div = document.createElement('div');
+        div.className = who === 'user'
+          ? 'ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-accent/15 px-4 py-3 text-sm text-white'
+          : 'max-w-[92%] rounded-2xl rounded-bl-md border border-line bg-ink/60 px-4 py-3 text-sm leading-relaxed';
+        div.innerHTML = html;
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+        return div;
+      }
+
+      function renderSources(sources: Source[]) {
+        sourcesEl.innerHTML = sources.map((s) => `
+          <li id="src-${s.label}" class="rounded-xl border border-line p-3 ${s.cited ? '' : 'opacity-60'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="cite">${s.label}</span>
+              <a class="text-xs text-accent hover:underline" href="${PDF}#page=${s.page}" target="_blank" rel="noopener">Page ${s.page} ↗</a>
+            </div>
+            <p class="mt-2 text-xs leading-relaxed text-slate-400">${esc(s.excerpt)}…</p>
+            <p class="mt-1 font-mono text-[10px] text-slate-500">similarity ${s.relevance.toFixed(3)}${s.cited ? '' : ' · not cited'}</p>
+          </li>`).join('');
+      }
+
+      function formatAnswer(text: string, sources: Source[]) {
+        const pages = new Map(sources.map((s) => [s.label, s.page]));
+        return esc(text)
+          .replace(/\n/g, '<br>')
+          .replace(/\[(\d+)\]/g, (m, n) => pages.has(+n)
+            ? `<button type="button" class="cite" data-src="${n}" title="Page ${pages.get(+n)}">${n}</button>`
+            : m);
+      }
+
+      async function ask(question: string) {
+        bubble(esc(question), 'user');
+        const pending = bubble('<span class="dot">●</span> <span class="dot">●</span> <span class="dot">●</span><span class="sr-only">Thinking</span>', 'bot');
+        send.disabled = true;
+        try {
+          const res = await fetch('/api/ask', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question }),
+          });
+          const data = await res.json().catch(() => ({ error: 'Unexpected server response.' }));
+          if (!res.ok || data.error) throw new Error(data.error || `Request failed (${res.status})`);
+          pending.innerHTML = formatAnswer(data.answer, data.sources);
+          renderSources(data.sources);
+        } catch (err) {
+          pending.innerHTML = `<span class="text-rose-300">${esc((err as Error).message)}</span>`;
+        } finally {
+          send.disabled = false;
+          log.scrollTop = log.scrollHeight;
+        }
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = input.value.trim();
+        if (!q) return;
+        input.value = '';
+        ask(q);
+      });
+
+      document.addEventListener('click', (e) => {
+        const t = e.target as HTMLElement;
+        const suggest = t.closest<HTMLElement>('[data-suggest]');
+        if (suggest) return ask(suggest.dataset.suggest!);
+        const cite = t.closest<HTMLElement>('[data-src]');
+        if (cite) {
+          const el = document.getElementById(`src-${cite.dataset.src}`);
+          document.querySelectorAll('.src-active').forEach((x) => x.classList.remove('src-active'));
+          el?.classList.add('src-active');
+          el?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    </script>
+  </body>
+</html>

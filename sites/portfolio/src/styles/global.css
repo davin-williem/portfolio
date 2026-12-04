@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #fafaf7;
+  --color-ink: #16161a;
+  --color-muted: #5f5f6b;
+  --color-rule: #e6e4de;
+  --color-brand: #4f46e5;
+}
+
+html { scroll-behavior: smooth; background: var(--color-paper); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; border-radius: 6px; }

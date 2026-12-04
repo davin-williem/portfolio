@@ -1,0 +1,29 @@
+---
+const steps = [
+  { title: 'Import your work', body: 'Bring tasks over from CSV or your current tool in a couple of clicks. Your history comes with them.' },
+  { title: 'Plan your sprint', body: 'Drag work into a sprint and Flowboard forecasts whether it fits, based on your team’s real pace.' },
+  { title: 'Track and report', body: 'Live dashboards update as work moves. Share a read-only link instead of writing status updates.' },
+];
+---
+<section id="how" class="bg-slate-50 py-20 sm:py-28" aria-labelledby="how-title">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">How it works</p>
+      <h2 id="how-title" class="mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl">Up and running in an afternoon</h2>
+    </div>
+    <div class="relative mt-14">
+    <div aria-hidden="true" class="absolute left-[16.66%] right-[16.66%] top-6 hidden h-px bg-gradient-to-r from-indigo-300 via-violet-300 to-cyan-300 md:block"></div>
+    <ol class="relative grid gap-10 md:grid-cols-3 md:gap-8">
+      {steps.map((s, i) => (
+        <li class="relative text-center">
+          <span class="relative mx-auto grid h-12 w-12 place-items-center rounded-full bg-ink text-lg font-bold text-white ring-8 ring-slate-50">
+            <span class="text-gradient">{i + 1}</span>
+          </span>
+          <h3 class="mt-5 text-xl font-semibold">{s.title}</h3>
+          <p class="mx-auto mt-2 max-w-xs text-slate-600">{s.body}</p>
+        </li>
+      ))}
+    </ol>
+    </div>
+  </div>
+</section>

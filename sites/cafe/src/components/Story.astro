@@ -1,0 +1,66 @@
+<section id="story" aria-labelledby="story-title" class="on-dark grain bg-espresso py-20 text-cream md:py-28">
+  <div class="mx-auto grid max-w-6xl gap-14 px-5 md:grid-cols-[1fr_1.2fr] md:items-center">
+    <div class="relative" aria-hidden="true">
+      <svg viewBox="0 0 400 460" class="w-full">
+        <defs>
+          <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5d6b4f" />
+            <stop offset="1" stop-color="#2f3627" />
+          </linearGradient>
+        </defs>
+        <path d="M30 460V200a170 170 0 0 1 340 0v260z" fill="url(#arch)" />
+        <!-- wood-fired oven -->
+        <path d="M90 460V320a110 100 0 0 1 220 0v140z" fill="#4a3226" />
+        <path d="M130 460V340a70 64 0 0 1 140 0v120z" fill="#1c120d" />
+        <g class="flame">
+          <path d="M200 440c-40 0-52-36-30-62 6 18 18 20 18 20-6-30 12-54 34-66-8 26 22 40 22 68 0 22-18 40-44 40z" fill="#e0703f" />
+          <path d="M202 440c-20 0-28-18-16-34 4 8 12 10 12 10 0-16 8-26 18-32-2 14 12 22 12 34 0 12-10 22-26 22z" fill="#f6c27a" />
+        </g>
+        <g fill="#d9c7a8" opacity=".9">
+          <circle cx="120" cy="150" r="3" /><circle cx="290" cy="120" r="2.5" /><circle cx="250" cy="180" r="2" /><circle cx="160" cy="100" r="2" />
+        </g>
+      </svg>
+    </div>
+
+    <div>
+      <p class="eyebrow !text-ember-bright">Our story</p>
+      <h2 id="story-title" class="mt-3 text-4xl font-semibold leading-tight sm:text-5xl">
+        A bakery oven, a borrowed roaster &amp; <span class="italic font-normal text-ember-bright">a lot of oats.</span>
+      </h2>
+      <div class="mt-6 space-y-4 text-lg leading-relaxed text-cream/85">
+        <p>
+          Ember &amp; Oat began in 2019 in a former blacksmith’s workshop, with a wood-fired oven we
+          couldn’t bring ourselves to tear out. Maya roasted coffee on a borrowed drum roaster in the back;
+          Theo baked whatever fit in the coals.
+        </p>
+        <p>
+          Five years on, we still roast every bean and bake every pastry on site. We buy green coffee from
+          three farms we’ve visited, mill oats from a family farm two hours north, and make our oat milk
+          fresh every morning.
+        </p>
+      </div>
+      <ul class="mt-10 grid gap-6 sm:grid-cols-3">
+        <li>
+          <p class="font-display text-4xl font-semibold text-ember-bright">3</p>
+          <p class="mt-1 text-sm text-cream/75">direct-trade partner farms</p>
+        </li>
+        <li>
+          <p class="font-display text-4xl font-semibold text-ember-bright">0</p>
+          <p class="mt-1 text-sm text-cream/75">single-use cups — bring yours or borrow ours</p>
+        </li>
+        <li>
+          <p class="font-display text-4xl font-semibold text-ember-bright">48h</p>
+          <p class="mt-1 text-sm text-cream/75">cold-ferment on every loaf</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .flame { animation: flicker 2.4s ease-in-out infinite; transform-origin: 200px 440px; }
+  @keyframes flicker {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(1.06) scaleX(.97); }
+  }
+</style>

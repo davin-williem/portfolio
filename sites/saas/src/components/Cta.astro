@@ -1,0 +1,16 @@
+<section id="cta" class="on-dark relative isolate overflow-hidden bg-ink py-20 text-white sm:py-28" aria-labelledby="cta-title">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute left-1/2 top-0 h-96 w-[48rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-indigo-600/40 via-violet-600/30 to-cyan-500/30 blur-3xl"></div>
+  </div>
+  <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+    <h2 id="cta-title" class="text-3xl font-bold tracking-tight text-balance sm:text-5xl">Ready to see what your team ships?</h2>
+    <p class="mx-auto mt-5 max-w-xl text-lg text-slate-300">Start a free 14-day trial. Import your work in minutes and get your first forecast today.</p>
+    <form class="mx-auto mt-10 flex max-w-md flex-col gap-3 sm:flex-row" onsubmit="event.preventDefault(); this.querySelector('[data-msg]').hidden = false;">
+      <label for="cta-email" class="sr-only">Work email</label>
+      <input id="cta-email" type="email" required autocomplete="email" placeholder="you@company.com" class="min-w-0 flex-1 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-slate-400 focus:border-cyan-300 focus:outline-none" />
+      <button type="submit" class="rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-500 px-6 py-3 font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:brightness-110">Start free</button>
+      <p data-msg hidden class="text-sm text-cyan-200 sm:basis-full" role="status">Thanks! This is a demo page, so no account was created.</p>
+    </form>
+    <p class="mt-4 text-sm text-slate-400">No credit card required. Cancel anytime.</p>
+  </div>
+</section>

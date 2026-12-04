@@ -1,0 +1,14 @@
+---
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<a href="#top" class={`inline-flex items-center gap-2 font-semibold tracking-tight ${cls}`}>
+  <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+    <rect width="32" height="32" rx="8" fill="#0b1020" stroke="#ffffff26"/>
+    <rect x="7" y="8" width="5" height="16" rx="2" fill="url(#lg)"/>
+    <rect x="14" y="8" width="5" height="10" rx="2" fill="url(#lg)" opacity=".8"/>
+    <rect x="21" y="8" width="5" height="13" rx="2" fill="url(#lg)" opacity=".6"/>
+  </svg>
+  <span>Flowboard</span>
+</a>

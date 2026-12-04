@@ -1,0 +1,30 @@
+---
+import Logo from './Logo.astro';
+const cols = [
+  { title: 'Product', links: ['Features', 'Pricing', 'Integrations', 'Changelog'] },
+  { title: 'Company', links: ['About', 'Careers', 'Blog', 'Contact'] },
+  { title: 'Resources', links: ['Docs', 'Guides', 'Status', 'Privacy'] },
+];
+---
+<footer class="on-dark border-t border-white/10 bg-ink text-slate-400">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-5">
+      <div class="md:col-span-2">
+        <Logo class="text-lg text-white" />
+        <p class="mt-4 max-w-xs text-sm">Tasks and delivery analytics for teams that like to ship.</p>
+      </div>
+      {cols.map((c) => (
+        <nav aria-label={c.title}>
+          <h2 class="text-sm font-semibold text-white">{c.title}</h2>
+          <ul class="mt-4 space-y-2 text-sm">
+            {c.links.map((l) => <li><a href="#top" class="hover:text-white">{l}</a></li>)}
+          </ul>
+        </nav>
+      ))}
+    </div>
+    <div class="mt-12 border-t border-white/10 pt-8 text-sm">
+      <p><strong class="text-slate-200">Flowboard is a fictional product.</strong> This page is a design and development demo for a freelance portfolio. All company names, people and testimonials are made up, and no sign-ups are collected.</p>
+      <p class="mt-2">© {new Date().getFullYear()} Demo project. Built with Astro and Tailwind CSS.</p>
+    </div>
+  </div>
+</footer>

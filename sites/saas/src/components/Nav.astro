@@ -1,0 +1,64 @@
+---
+import Logo from './Logo.astro';
+const links = [
+  { href: '#features', label: 'Features' },
+  { href: '#how', label: 'How it works' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#faq', label: 'FAQ' },
+];
+---
+<header class="on-dark sticky top-0 z-50 border-b border-white/10 bg-ink/80 text-white backdrop-blur-md">
+  <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Primary">
+    <Logo class="text-lg" />
+    <ul class="hidden items-center gap-8 text-sm text-slate-300 md:flex">
+      {links.map((l) => (
+        <li><a href={l.href} class="transition-colors hover:text-white">{l.label}</a></li>
+      ))}
+    </ul>
+    <div class="hidden items-center gap-3 md:flex">
+      <a href="#pricing" class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:text-white">Sign in</a>
+      <a href="#cta" class="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm transition hover:bg-indigo-100">Start free</a>
+    </div>
+    <button
+      id="menu-btn"
+      type="button"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-200 hover:bg-white/10 md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="sr-only">Open menu</span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path class="menu-open" d="M4 7h16M4 12h16M4 17h16" />
+        <path class="menu-close hidden" d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+  </nav>
+  <div id="mobile-menu" class="hidden border-t border-white/10 px-4 pb-4 md:hidden">
+    <ul class="flex flex-col py-2 text-slate-200">
+      {links.map((l) => (
+        <li><a href={l.href} class="block rounded-lg px-2 py-3 hover:bg-white/5">{l.label}</a></li>
+      ))}
+    </ul>
+    <a href="#cta" class="block rounded-lg bg-white px-4 py-3 text-center font-semibold text-slate-900">Start free</a>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  if (btn && menu) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('hidden', !open);
+      btn.querySelector('.menu-open')?.classList.toggle('hidden', open);
+      btn.querySelector('.menu-close')?.classList.toggle('hidden', !open);
+      const label = btn.querySelector('.sr-only');
+      if (label) label.textContent = open ? 'Close menu' : 'Open menu';
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
+    });
+  }
+</script>

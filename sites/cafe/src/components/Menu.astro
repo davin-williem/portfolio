@@ -1,0 +1,150 @@
+---
+type Item = { name: string; desc: string; price: string; tag?: string };
+const categories: { id: string; label: string; note: string; items: Item[] }[] = [
+  {
+    id: 'coffee',
+    label: 'Coffee',
+    note: 'Roasted in-house every Tuesday. Oat, whole or almond milk at no extra cost.',
+    items: [
+      { name: 'Ember Espresso', desc: 'Double shot of our house blend — molasses, cocoa nib, orange peel.', price: '3.50' },
+      { name: 'Flat White', desc: 'Velvety microfoam over a ristretto double.', price: '4.75' },
+      { name: 'Smoked Maple Latte', desc: 'Cold-smoked maple syrup, espresso, steamed oat milk.', price: '5.75', tag: 'House favourite' },
+      { name: 'Batch Brew', desc: 'Rotating single origin, bottomless refills until noon.', price: '3.25' },
+      { name: 'Pour-over', desc: 'Choose from three seasonal origins, brewed to order on the V60.', price: '6.00' },
+      { name: 'Cortado', desc: 'Equal parts espresso and warm milk. Short and sweet.', price: '4.25' },
+    ],
+  },
+  {
+    id: 'tea',
+    label: 'Tea',
+    note: 'Loose-leaf, steeped in a pot for one or two.',
+    items: [
+      { name: 'Hearth Chai', desc: 'Black tea, fresh ginger, cardamom and black pepper, simmered with milk.', price: '5.25', tag: 'Spiced' },
+      { name: 'Roasted Barley', desc: 'Toasty, caffeine-free, tastes like a bakery at dawn.', price: '4.00' },
+      { name: 'Jasmine Silver Needle', desc: 'Delicate white tea scented with night-blooming jasmine.', price: '5.50' },
+      { name: 'Oat & Honey Matcha', desc: 'Ceremonial-grade matcha whisked into oat milk with wildflower honey.', price: '5.75' },
+      { name: 'Garden Mint', desc: 'Fresh mint and lemon verbena from our back-lot planters.', price: '4.00' },
+    ],
+  },
+  {
+    id: 'pastries',
+    label: 'Pastries',
+    note: 'Out of the wood-fired oven from 6am. When they’re gone, they’re gone.',
+    items: [
+      { name: 'Brown Butter Croissant', desc: 'Three-day laminated dough, deeply caramelised edges.', price: '4.25' },
+      { name: 'Ember Cinnamon Knot', desc: 'Cardamom-cinnamon swirl, burnt-sugar glaze.', price: '4.75', tag: 'Sells out early' },
+      { name: 'Oat & Fig Scone', desc: 'Toasted oats, black mission figs, clotted cream on the side.', price: '4.00' },
+      { name: 'Seasonal Galette', desc: 'Free-form rye pastry with whatever the orchard sent this week.', price: '5.50' },
+      { name: 'Olive Oil Cake', desc: 'Citrus, olive oil and a crackle of demerara. Gluten-free.', price: '4.50' },
+    ],
+  },
+  {
+    id: 'brunch',
+    label: 'Brunch',
+    note: 'Served daily until 2pm. Vegetarian and gluten-free swaps available — just ask.',
+    items: [
+      { name: 'Hearth Eggs', desc: 'Two eggs baked in spiced tomato and peppers, charred sourdough.', price: '14.00' },
+      { name: 'Oat Porridge', desc: 'Steel-cut oats, brûléed banana, toasted pecans, maple.', price: '11.00' },
+      { name: 'Smoked Trout Toast', desc: 'Rye, whipped crème fraîche, pickled shallot, dill.', price: '16.00', tag: 'Chef’s pick' },
+      { name: 'Ember Benedict', desc: 'Slow-roasted ham, poached eggs, chipotle hollandaise on an English muffin.', price: '15.50' },
+      { name: 'Garden Plate', desc: 'Grilled halloumi, herbed lentils, soft egg, seasonal greens.', price: '14.50' },
+    ],
+  },
+];
+---
+
+<section id="menu" aria-labelledby="menu-title" class="bg-cream-deep py-20 md:py-28">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <p class="eyebrow">The menu</p>
+        <h2 id="menu-title" class="mt-3 text-4xl font-semibold sm:text-5xl">From the bar &amp; the oven</h2>
+      </div>
+      <p class="max-w-sm text-roast">Prices in USD. Menu changes with the seasons — this is what’s on this week.</p>
+    </div>
+
+    <div class="menu-tabs mt-10" data-tabs>
+      <div role="tablist" aria-label="Menu categories" class="tablist flex gap-1 overflow-x-auto border-b border-oat sm:gap-2">
+        {categories.map((c, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${c.id}`}
+            aria-controls={`panel-${c.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            class="tab -mb-px shrink-0 rounded-t-lg border-b-2 border-transparent px-3 py-3 font-display text-base text-roast sm:px-4 sm:text-lg transition-colors hover:text-espresso"
+          >{c.label}</button>
+        ))}
+      </div>
+
+      {categories.map((c, i) => (
+        <div
+          role="tabpanel"
+          id={`panel-${c.id}`}
+          aria-labelledby={`tab-${c.id}`}
+          tabindex="0"
+          hidden={i !== 0}
+          class="pt-8"
+        >
+          <p class="mb-6 italic text-roast">{c.note}</p>
+          <ul class="grid gap-x-12 gap-y-6 md:grid-cols-2">
+            {c.items.map((item) => (
+              <li class="border-b border-dashed border-oat pb-5">
+                <div class="flex items-baseline gap-3">
+                  <h3 class="text-xl font-semibold">{item.name}</h3>
+                  <span aria-hidden="true" class="flex-1 translate-y-[-4px] border-b border-dotted border-roast/40"></span>
+                  <p class="font-display text-xl font-semibold text-ember"><span class="sr-only">Price: </span>${item.price}</p>
+                </div>
+                <p class="mt-1 text-roast">{item.desc}</p>
+                {item.tag && (
+                  <p class="mt-2 inline-block rounded-full bg-espresso px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-cream">{item.tag}</p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .tablist { scrollbar-width: none; }
+  .tablist::-webkit-scrollbar { display: none; }
+  .tab:focus-visible { outline-offset: -3px; }
+  .tab[aria-selected='true'] {
+    color: var(--color-espresso);
+    border-color: var(--color-ember);
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const select = (tab: HTMLButtonElement, focus = true) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        let next: number | null = null;
+        if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+        if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+        if (e.key === 'Home') next = 0;
+        if (e.key === 'End') next = tabs.length - 1;
+        if (next !== null) {
+          e.preventDefault();
+          select(tabs[next]);
+        }
+      });
+    });
+  });
+</script>

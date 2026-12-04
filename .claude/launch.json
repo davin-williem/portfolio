@@ -1,0 +1,8 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "rag-demo", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "sites/rag-demo", "run", "dev", "--", "--port", "4324"], "port": 4324 },
+    { "name": "clinic", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "sites/clinic", "run", "dev", "--", "--port", "4323"], "port": 4323 },
+    { "name": "portfolio", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "sites/portfolio", "run", "dev", "--", "--port", "4325"], "port": 4325 }
+  ]
+}
