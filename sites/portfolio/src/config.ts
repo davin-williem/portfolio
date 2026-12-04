@@ -1,22 +1,20 @@
 ﻿// ─────────────────────────────────────────────────────────────
 //  Edit this file to personalise the portfolio.
-//  Everything marked TODO is a placeholder.
 // ─────────────────────────────────────────────────────────────
 
 export const profile = {
-  name: 'Your Name', // TODO
-  role: 'Web Developer & AI Engineer', // TODO
-  location: 'Remote', // TODO
+  name: 'Davin Williem',
+  role: 'Web Developer & AI Engineer',
+  location: 'Remote',
   pitch:
     'I build fast, accessible websites for small businesses and practical AI tools that answer questions from your own documents.',
   about: [
-    // TODO: rewrite in your own words
     'I work across the stack — from pixel-careful landing pages to Python backends with retrieval-augmented generation.',
     'I care about the boring details that make things trustworthy: accessibility, performance, and AI answers that cite their sources.',
   ],
-  email: 'you@example.com', // TODO
-  github: 'https://github.com/your-handle', // TODO
-  linkedin: 'https://www.linkedin.com/in/your-handle', // TODO
+  email: 'davinwilliem7@gmail.com',
+  github: 'https://github.com/davin-williem',
+  linkedin: 'https://www.linkedin.com/in/davin-williem',
 };
 
 export const skills = [
