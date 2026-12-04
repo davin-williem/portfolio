@@ -1,13 +1,9 @@
 """
 Tiny retrieval check: does the right handbook page land in the top-k?
-No LLM call needed.  Usage:  uv run --with-requirements requirements.txt eval_retrieval.py
+No LLM call and no dependencies.  Usage:  uv run eval_retrieval.py
 """
 
-import os
-
-os.environ.setdefault("GROQ_API_KEY", "not-needed-for-retrieval")
-
-from api.ask import retrieve  # noqa: E402
+from api.ask import retrieve
 
 CASES = [
     ("What time do you open on Saturday?", 2),
@@ -19,6 +15,10 @@ CASES = [
     ("When will my blood test results be ready?", 8),
     ("Can I get a flu shot without booking?", 9),
     ("How do I make a complaint?", 10),
+    # paraphrases with little word overlap -- the hard case for keyword search
+    ("Is there somewhere to leave my car?", 1),
+    ("I can't afford my bill, what are my options?", 6),
+    ("Can someone else be in the room during my exam?", 10),
 ]
 
 top1 = top4 = 0

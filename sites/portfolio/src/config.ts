@@ -46,13 +46,13 @@ export const projects: Project[] = [
     kind: 'AI demo',
     url: '', // TODO: live Vercel URL
     shot: '/shots/docchat.png',
-    tags: ['Python', 'LangChain', 'Groq', 'fastembed', 'RAG', 'Vercel Functions'],
+    tags: ['Python', 'LangChain', 'Groq', 'BM25', 'RAG', 'Vercel Functions'],
     problem:
       'Patients ask a clinic the same questions all day, and the answers are buried in a PDF handbook. A generic chatbot would make things up.',
     approach:
-      'Ported my local RAG app (FastAPI + ChromaDB + Ollama) to free serverless hosting: PDF chunks are embedded offline with bge-small, searched with NumPy cosine similarity, and answered by Llama 3.3 on Groq via LangChain.',
+      'Ported my local RAG app (FastAPI + ChromaDB + Ollama) to free serverless hosting. Embeddings pushed the function past Vercel\'s 225 MB limit, so retrieval became pure-Python BM25 over page-tagged chunks, with Llama 3.3 on Groq via LangChain answering.',
     result:
-      'The model cites snippets as [N] and code maps them to real page numbers, so citations cannot be hallucinated. Retrieval check: 9/9 test questions hit the right page first.',
+      'The model cites snippets as [N] and code maps them to real page numbers, so citations cannot be hallucinated. Retrieval check: the right page is in the context for 11/12 test questions, including paraphrases.',
     featured: true,
   },
   {

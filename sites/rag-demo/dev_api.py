@@ -24,8 +24,7 @@ if "--fake-llm" in sys.argv:
                 content = "Local fake-LLM mode: the most relevant passage is snippet [1], with related detail in [2]."
             return R()
 
-    ask._load()
-    ask._llm = _FakeLLM()
+    ask._llm = _FakeLLM()  # _load_llm() then sees it's set and keeps it
     print("fake-llm mode: retrieval is real, answers are canned")
 
 if __name__ == "__main__":
