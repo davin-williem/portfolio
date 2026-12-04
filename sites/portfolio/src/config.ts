@@ -44,7 +44,7 @@ export const projects: Project[] = [
     slug: 'docchat',
     title: 'DocChat — PDF Q&A with citations',
     kind: 'AI demo',
-    url: '', // TODO: live Vercel URL
+    url: 'https://docchat-rag-demo.vercel.app',
     shot: '/shots/docchat.png',
     tags: ['Python', 'LangChain', 'Groq', 'BM25', 'RAG', 'Vercel Functions'],
     problem:
@@ -59,7 +59,7 @@ export const projects: Project[] = [
     slug: 'clinic',
     title: 'Harbor Family Clinic',
     kind: 'Landing page',
-    url: '', // TODO: live Vercel URL
+    url: 'https://harbor-family-clinic.vercel.app',
     shot: '/shots/clinic.png',
     tags: ['Astro', 'Tailwind', 'Accessibility', 'Forms'],
     problem: 'A family practice needs a site that feels calm and trustworthy, and gets patients to book without calling.',
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     slug: 'cafe',
     title: 'Ember & Oat Café',
     kind: 'Landing page',
-    url: '', // TODO: live Vercel URL
+    url: 'https://ember-and-oat-cafe-swart.vercel.app',
     shot: '/shots/cafe.png',
     tags: ['Astro', 'Tailwind', 'Editorial design'],
     problem: 'A neighbourhood café wants a warm online presence that shows the menu and fills tables.',
@@ -82,7 +82,7 @@ export const projects: Project[] = [
     slug: 'saas',
     title: 'Flowboard',
     kind: 'Landing page',
-    url: '', // TODO: live Vercel URL
+    url: 'https://flowboard-saas-one.vercel.app',
     shot: '/shots/saas.png',
     tags: ['Astro', 'Tailwind', 'Conversion design'],
     problem: 'A B2B task and analytics product needs a page that explains value quickly and converts visitors into trials.',
