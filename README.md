@@ -45,11 +45,13 @@ uv run --no-project --python 3.12 eval_retrieval.py   # currently hit@1 9/12, hi
 
 ## Deployment
 
-Each folder is its own Vercel project, connected to this GitHub repo with **Root Directory** = `sites/<name>`. A push to `main` redeploys automatically. Each project's Ignored Build Step skips sites whose folder didn't change:
+Each folder is its own Vercel project, connected to this GitHub repo with **Root Directory** = `sites/<name>`. A push to `main` redeploys automatically. Each project's Ignored Build Step skips a site when its folder is unchanged since that project's last successful deploy (Vercel shows these as "Canceled"). It falls back to building when there's no previous deploy:
 
 ```sh
-if git rev-parse -q --verify HEAD^ >/dev/null; then git diff --quiet HEAD^ HEAD -- .; else exit 1; fi
+if [ -n "$VERCEL_GIT_PREVIOUS_SHA" ] && git cat-file -e "$VERCEL_GIT_PREVIOUS_SHA" 2>/dev/null; then git diff --quiet "$VERCEL_GIT_PREVIOUS_SHA" HEAD -- .; else exit 1; fi
 ```
+
+Comparing against the last deploy rather than `HEAD^` matters when several commits are pushed at once.
 
 Environment variables (Vercel → Project → Settings → Environment Variables):
 
