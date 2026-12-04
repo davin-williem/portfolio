@@ -69,7 +69,7 @@ powershell -File scripts\shots.ps1 -Clinic <url> -DocChat <url> -Cafe <url> -Saa
 ## Chatbot design notes
 
 - Ported from a local RAG app (FastAPI + ChromaDB + Ollama). Ollama can't run on free hosting, so the hosted version swaps in:
-  - **LLM:** Llama 3.3 70B on Groq, through LangChain. Override it with the `GROQ_MODEL` env var.
+  - **LLM:** `openai/gpt-oss-120b` on Groq, through LangChain. Override it with the `GROQ_MODEL` env var. (Llama 3.3 70B was the first choice, but Groq retired it in August 2026.)
   - **Retrieval:** BM25 keyword ranking in pure Python, over a prebuilt JSON index of page-tagged chunks (11 chunks).
 - **Why not embeddings:** the first version used fastembed (`bge-small`, ONNX) with NumPy cosine search. It retrieved well, but onnxruntime pushed the function to 261 MB, over Vercel's 225 MB limit. BM25 has no dependencies and starts instantly. The cost is paraphrases with no shared words. The retrieval check finds the right page in the top 4 for 11 of 12 questions; the miss is "someone else in the room during my exam" (the handbook says "chaperone").
 - **Citations:** the model only cites `[N]`, and code maps N to a page number, so the pages shown can't be hallucinated.

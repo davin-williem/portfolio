@@ -50,7 +50,7 @@ export const projects: Project[] = [
     problem:
       'Patients ask a clinic the same questions all day, and the answers are buried in a PDF handbook. A generic chatbot would make things up.',
     approach:
-      'Ported my local RAG app (FastAPI + ChromaDB + Ollama) to free serverless hosting. Embeddings pushed the function past Vercel\'s 225 MB limit, so retrieval became pure-Python BM25 over page-tagged chunks, with Llama 3.3 on Groq via LangChain answering.',
+      'Ported my local RAG app (FastAPI + ChromaDB + Ollama) to free serverless hosting. Embeddings pushed the function past Vercel\'s 225 MB limit, so retrieval became pure-Python BM25 over page-tagged chunks, with gpt-oss-120b on Groq via LangChain answering.',
     result:
       'The model cites snippets as [N] and code maps them to real page numbers, so citations cannot be hallucinated. Retrieval check: the right page is in the context for 11/12 test questions, including paraphrases.',
     featured: true,

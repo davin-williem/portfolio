@@ -16,7 +16,7 @@ const steps = [
   ['PDF → pages', 'PyMuPDF extracts text, keeping the page number on every chunk.'],
   ['Chunk', 'Overlapping word windows, built offline into a small JSON index.'],
   ['Retrieve', 'BM25 keyword ranking picks the top 4 chunks — pure Python, no vector DB.'],
-  ['Generate', 'Llama 3.3 70B on Groq (via LangChain) answers only from the numbered snippets.'],
+  ['Generate', 'gpt-oss-120b on Groq (via LangChain) answers only from the numbered snippets.'],
   ['Cite in code', 'The model cites [N]; code maps N → page, so page numbers can\'t be hallucinated.'],
 ];
 ---

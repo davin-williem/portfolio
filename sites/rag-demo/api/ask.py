@@ -23,7 +23,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX_PATH = ROOT / "data" / "chunks.json"
-GROQ_MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
+# llama-3.3-70b-versatile was retired on Groq (Aug 2026); gpt-oss-120b is Groq's named replacement.
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
 TOP_K = 4
 MAX_QUESTION_CHARS = 500
 RATE_LIMIT = 8          # requests ...
