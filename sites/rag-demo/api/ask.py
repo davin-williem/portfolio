@@ -131,6 +131,8 @@ def answer_question(question: str) -> dict:
         ]
     )
     answer = response.content.strip()
+    # gpt-oss sometimes cites as 【1】 or 【1†L3-L5】; normalise to [1] so mapping and the UI see it.
+    answer = re.sub(r"【\s*(\d+)[^】]*】", r"[\1]", answer)
 
     # Citation mapping happens here, in code -- page numbers never come from the model.
     cited = {int(n) for n in re.findall(r"\[(\d+)\]", answer) if 1 <= int(n) <= len(hits)}
