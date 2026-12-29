@@ -1,0 +1,28 @@
+---
+import type { Chart } from '../content';
+
+type Props = { chart: Extract<Chart, { kind: 'range' }> };
+const { chart } = Astro.props;
+const isPoint = chart.low === chart.high;
+const pct = (n: number) => `${n * 100}%`;
+---
+
+<figure>
+  <figcaption class="text-[0.9375rem] text-quiet">{chart.title}</figcaption>
+  <p class="type-out mt-1 text-4xl leading-tight">{chart.label}</p>
+  <div class="relative mt-4 h-3 rounded-[4px] bg-track" aria-hidden="true">
+    {
+      isPoint ? (
+        <div class="absolute -top-1 h-5 w-1.5 -translate-x-1/2 rounded-[2px] bg-data" style={`left:${pct(chart.low)}`} />
+      ) : (
+        <div
+          class="absolute -top-1 h-5 rounded-[4px] bg-data"
+          style={`left:${pct(chart.low)};width:${pct(chart.high - chart.low)}`}
+        />
+      )
+    }
+  </div>
+  <div class="mt-2 flex justify-between text-sm text-quiet" aria-hidden="true">
+    <span>0</span><span>0.5</span><span>1</span>
+  </div>
+</figure>

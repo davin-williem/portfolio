@@ -1,0 +1,90 @@
+---
+import type { Flow } from '../content';
+
+type Props = { flow: Flow; label: string };
+const { flow, label } = Astro.props;
+const { steps, loop } = flow;
+const last = steps.length - 1;
+const loopText = loop ? ` ${loop.label} loop from ${steps[loop.from]} back to ${steps[loop.to]}.` : '';
+---
+
+<figure style={`--n:${steps.length}`}>
+  <figcaption class="sr-only">{label}: {steps.join(', then ')}.{loopText}</figcaption>
+  <div class="flow" aria-hidden="true">
+    {
+      steps.map((step, i) => (
+        <div class:list={['step', i === last && 'step-out']}>
+          <span>{step}</span>
+        </div>
+      ))
+    }
+    {
+      loop && (
+        <div class="loop" style={`--loop:${loop.to + 1} / ${loop.from + 2}`}>
+          <span>{loop.label}</span>
+        </div>
+      )
+    }
+  </div>
+</figure>
+
+<style>
+  .flow {
+    display: grid;
+    gap: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+  .step {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 3.25rem;
+    padding: 0.5rem;
+    text-align: center;
+    border: 1.5px solid var(--color-ink);
+  }
+  .step-out {
+    background: var(--color-mark);
+    font-weight: 700;
+  }
+  /* Connector to the next step */
+  .step:not(.step-out)::after {
+    content: '';
+    position: absolute;
+    background: var(--color-ink);
+    top: calc(100% + 1.5px);
+    left: 50%;
+    width: 1.5px;
+    height: 1.25rem;
+  }
+  /* Stacked on phones, a side loop has nowhere to go; the text explains it. */
+  .loop {
+    display: none;
+    text-align: center;
+    color: var(--color-data);
+    font-weight: 600;
+  }
+  @media (min-width: 40rem) {
+    .flow {
+      grid-template-columns: repeat(var(--n), 1fr);
+      column-gap: 1.5rem;
+      row-gap: 0;
+    }
+    .loop {
+      display: block;
+      grid-column: var(--loop);
+      margin: 0 25%;
+      padding-top: 0.5rem;
+      border: 1.5px dashed var(--color-data);
+      border-top: 0;
+      height: 2.25rem;
+    }
+    .step:not(.step-out)::after {
+      top: 50%;
+      left: calc(100% + 1.5px);
+      width: 1.5rem;
+      height: 1.5px;
+    }
+  }
+</style>

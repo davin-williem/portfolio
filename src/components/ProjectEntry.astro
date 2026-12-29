@@ -1,0 +1,40 @@
+---
+import type { Entry } from '../content';
+import FlowDiagram from './FlowDiagram.astro';
+import MetricBars from './MetricBars.astro';
+import RangeMeter from './RangeMeter.astro';
+
+type Props = { entry: Entry };
+const { entry } = Astro.props;
+const { chart, flow } = entry;
+---
+
+<article id={entry.id} class="border-t border-line py-12 sm:py-16">
+  <div class="grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_26rem]">
+    <div class="max-w-[38rem]">
+      <h3 class="text-2xl leading-tight font-bold sm:text-3xl">{entry.title}</h3>
+      {entry.date && <p class="mt-1 text-quiet">{entry.date}</p>}
+      <p class="mt-4 text-lg leading-relaxed">{entry.summary}</p>
+      <ul class="mt-5 grid list-disc gap-2 pl-5 marker:text-quiet">
+        {entry.points.map((point) => <li>{point}</li>)}
+      </ul>
+    </div>
+    <div class="grid content-start gap-8 lg:pt-1">
+      {flow && <FlowDiagram flow={flow} label={`How ${entry.title} works`} />}
+      {chart?.kind === 'range' && <RangeMeter chart={chart} />}
+      {chart?.kind === 'bars' && <MetricBars chart={chart} />}
+      <div class="text-[0.9375rem] text-quiet">
+        <p>Built with {entry.tools.join(', ')}.</p>
+        {
+          entry.repo && (
+            <p class="mt-2">
+              <a class="link text-ink" href={entry.repo}>
+                {entry.title} on GitHub
+              </a>
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</article>

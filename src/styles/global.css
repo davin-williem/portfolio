@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@theme {
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #ffffff;
+  --color-ink: #1a2238;
+  --color-quiet: #56607a;
+  --color-line: #d5dbe8;
+  --color-track: #e6eaf3;
+  --color-data: #2f4fd6;
+  /* Yellow always marks what a system returns. */
+  --color-mark: #ffe14d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 1.5rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-data);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(100% - 2.5rem, 70rem);
+    margin-inline: auto;
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .link:hover {
+    color: var(--color-data);
+    text-decoration-thickness: 2px;
+  }
+  .nav-link:hover {
+    color: var(--color-data);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  /* Width carries the idea: inputs are narrow and light, outputs wide and bold. */
+  .type-in {
+    font-stretch: 80%;
+    font-weight: 400;
+  }
+  .type-out {
+    font-stretch: 112%;
+    font-weight: 700;
+  }
+  .mark {
+    background: linear-gradient(var(--color-mark), var(--color-mark)) no-repeat left / 100% 100%;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding: 0.08em 0.3em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mark-sweep {
+      animation: sweep 0.5s cubic-bezier(0.3, 0, 0.2, 1) backwards;
+      animation-delay: calc(0.25s + var(--i) * 0.09s);
+    }
+  }
+}
+
+@keyframes sweep {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
