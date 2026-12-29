@@ -121,10 +121,10 @@ export const projects: Entry[] = [
     input: 'A biomedical article',
     output: 'A short summary',
     summary:
-      'A PEGASUS-PubMed transformer fine-tuned to write abstractive summaries of biomedical articles. I handled model development and web integration.',
+      'A PEGASUS-PubMed transformer fine-tuned to write abstractive summaries of biomedical articles. I developed the model and integrated it into the web app.',
     points: [
       'Fine-tuned with the Hugging Face Seq2SeqTrainer.',
-      'Deployed as a Flask web app that summarizes articles in real time.',
+      'Integrated the fine-tuned model into a Flask web app that summarizes articles in real time.',
     ],
     tools: ['Hugging Face', 'PEGASUS', 'transfer learning', 'Flask'],
     chart: {
@@ -173,7 +173,7 @@ export const projects: Entry[] = [
 
 export const alsoBuilt = [
   'A star-schema data warehouse and Tableau forecasting dashboard for COVID-19 case trends in Indonesia.',
-  'A Laravel and MySQL inventory system with point of sale and PDF reports, for a retail client.',
+  'A Laravel and MySQL inventory system with point of sale and printable reports, for a retail client.',
 ];
 
 export const education = {
@@ -207,6 +207,6 @@ export const skills = [
   },
   { group: 'Vision and OCR', items: 'OpenCV, PaddleOCR (PP-OCRv5), MTCNN, CNNs, face recognition with embeddings' },
   { group: 'IoT and web', items: 'ESP32, MQTT, SDS011, MQ-135 and DHT22 sensors, React, Telegram alerts' },
-  { group: 'Frameworks and tools', items: 'Flask, Streamlit, TensorFlow, TensorFlow Lite, Laravel, PyInstaller' },
+  { group: 'Frameworks and tools', items: 'Flask, TensorFlow, TensorFlow Lite, Laravel, PyInstaller' },
   { group: 'Data', items: 'MySQL, MongoDB, star-schema warehousing, Tableau' },
 ];
