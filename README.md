@@ -8,7 +8,7 @@ A single static page built with [Astro](https://astro.build) and Tailwind CSS. C
 
 All text, numbers and links are in `src/content.ts`.
 
-To show a "Download CV" link, put the PDF in `public/` and set `cvUrl` in that file, for example `'/davin-williem-cv.pdf'`. Everything in `public/` is visible to anyone, so check the PDF for private details such as a phone number first.
+The "Download CV" link serves `public/davin-williem-cv.pdf`. Replace that file to update the CV, or set `cvUrl` to `null` to hide the link. Everything in `public/` is visible to anyone, so check the PDF for private details such as a phone number first.
 
 `public/og.png` is the image shown when the site is shared. It is a static file, so replace it if the headline changes.
 

@@ -14,7 +14,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/davin-williem',
   // Put a CV without a phone number in public/ and set this to '/file-name.pdf'
   // to show the download link.
-  cvUrl: null as string | null,
+  cvUrl: '/davin-williem-cv.pdf' as string | null,
 };
 
 export type Flow = {
