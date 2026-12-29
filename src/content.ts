@@ -24,7 +24,7 @@ export type Flow = {
 };
 
 export type Chart =
-  | { kind: 'bars'; title: string; max: number; unit: string; bars: { label: string; value: number }[] }
+  | { kind: 'bars'; title: string; max: number; unit: string; digits?: number; bars: { label: string; value: number }[] }
   | { kind: 'range'; title: string; low: number; high: number; label: string };
 
 export type Entry = {
@@ -141,6 +141,38 @@ export const projects: Entry[] = [
     repo: 'https://github.com/davin-williem/NLP',
   },
   {
+    id: 'unemployment',
+    title: 'Unemployment rate forecasting',
+    date: 'Team project, May to Jul 2025',
+    input: 'A year of unemployment rates',
+    output: 'Next month, for 7 age groups',
+    summary:
+      'An LSTM model that learns from 16 years of monthly data to forecast unemployment for seven age groups at once.',
+    points: [
+      'Each forecast uses the previous 12 months. Feeding predictions back in extends it a full year ahead.',
+      'Tested on the most recent 20% of the data, held back from training.',
+      'Errors were lowest for ages 55 to 64 and highest for ages 16 to 19.',
+    ],
+    tools: ['TensorFlow', 'LSTM', 'scikit-learn', 'pandas'],
+    chart: {
+      kind: 'bars',
+      title: 'Mean absolute error by age group, in percentage points (lower is better)',
+      max: 5,
+      unit: '',
+      digits: 2,
+      bars: [
+        { label: '16 to 19', value: 4.32 },
+        { label: '20 to 24', value: 0.89 },
+        { label: '25 to 34', value: 0.5 },
+        { label: '35 to 44', value: 0.43 },
+        { label: '45 to 54', value: 0.63 },
+        { label: '55 to 64', value: 0.35 },
+        { label: '65 and over', value: 0.52 },
+      ],
+    },
+    repo: 'https://github.com/davin-williem/time_series',
+  },
+  {
     id: 'kalfit',
     title: 'KalFit calorie estimator',
     date: 'Oct 2024 to Jan 2025',
@@ -205,6 +237,7 @@ export const skills = [
     group: 'LLMs and NLP',
     items: 'LangChain, multi-agent systems, prompt engineering, Text-to-SQL, model benchmarking, Hugging Face Transformers, transfer learning',
   },
+  { group: 'Forecasting and ML', items: 'Time-series forecasting, LSTM, random forest, linear regression' },
   { group: 'Vision and OCR', items: 'OpenCV, PaddleOCR (PP-OCRv5), MTCNN, CNNs, face recognition with embeddings' },
   { group: 'IoT and web', items: 'ESP32, MQTT, SDS011, MQ-135 and DHT22 sensors, React, Telegram alerts' },
   { group: 'Frameworks and tools', items: 'Flask, TensorFlow, TensorFlow Lite, Laravel, PyInstaller' },

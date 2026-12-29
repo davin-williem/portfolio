@@ -13,7 +13,7 @@ const { chart } = Astro.props;
         <div class="grid grid-cols-[1fr_auto] items-baseline gap-x-4">
           <dt>{bar.label}</dt>
           <dd class="font-bold tabular-nums">
-            {bar.value}
+            {bar.value.toFixed(chart.digits ?? 1)}
             {chart.unit}
           </dd>
           <div class="col-span-2 mt-1 h-3 rounded-r-[4px] bg-track" aria-hidden="true">
